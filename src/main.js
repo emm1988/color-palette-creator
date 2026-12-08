@@ -7,7 +7,10 @@ import ColormindAPI from './js/services/ColormindAPI.js';
 
 document.querySelector('#app').innerHTML = `
   <header class="site-header">
-    <a href="/" class="logo">P PALETTECRAFT</a>
+    <a href="/" class="logo">
+      <img src="/logo.svg" alt="" class="logo-icon">
+      <span>PRISMA</span>
+    </a>
     <button class="new-palette-btn">+ New Palette</button>
   </header>
 
@@ -89,7 +92,7 @@ document.querySelector('#app').innerHTML = `
   </main>
 
   <footer>
-    <p>WDD330 - PaletteCraft © 2026</p>
+    <p>WDD330 - Prisma © 2026</p>
   </footer>
 `;
 const samplePalettes = [

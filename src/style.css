@@ -68,7 +68,6 @@ button {
   font-size: 1.2rem;
 }
 
-.new-palette-btn,
 #generate-btn {
   border: none;
   background: var(--primary);
@@ -117,6 +116,12 @@ main {
 .live-preview h2 {
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+/*saving */
+#generate-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 #save-palette-btn {
@@ -770,7 +775,227 @@ main {
   }
 }
 
+/* COLOR INFORMATION */
 
+.color-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.color-details>p {
+  font-size: 0.85rem;
+  color: #B6B9CF;
+  margin: 0;
+}
+
+.color-details-selector {
+  display: flex;
+  gap: 8px;
+}
+
+.detail-swatch {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.detail-swatch:hover {
+  transform: translateY(-3px);
+}
+
+.detail-swatch.selected {
+  border-color: #FFFFFF;
+}
+
+.detail-swatch:focus-visible {
+  outline: 2px solid #43D9C5;
+  outline-offset: 3px;
+}
+
+.color-profile {
+  min-height: 125px;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.color-profile h3 {
+  font-size: 1.4rem;
+  color: inherit;
+  margin: 0;
+}
+
+.color-profile p {
+  color: inherit;
+  margin: 0;
+}
+
+.color-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.color-detail-card {
+  min-width: 0;
+  background-color: #252A3E;
+  border: 1px solid #353C52;
+  border-radius: 8px;
+  padding: 12px;
+  transition: border-color 0.2s;
+}
+
+.color-detail-card:hover {
+  border-color: #7057D9;
+}
+
+.color-detail-card h4 {
+  color: #43D9C5;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.color-detail-card p {
+  font-size: 0.8rem;
+  color: #FFFFFF;
+  margin: 10px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.color-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Copy buttons */
+.copy-detail-btn {
+  background-color: transparent;
+  color: #B6B9CF;
+  border: 1px solid #353C52;
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.copy-detail-btn:hover {
+  background-color: #7057D9;
+  color: #FFFFFF;
+}
+
+.copy-detail-btn:focus-visible {
+  outline: 2px solid #43D9C5;
+  outline-offset: 2px;
+}
+
+.color-profile .copy-detail-btn {
+  color: inherit;
+  border-color: currentColor;
+}
+
+.color-profile .copy-detail-btn:hover {
+  background-color: rgba(128, 128, 128, 0.2);
+}
+
+@media (max-width: 380px) {
+  .color-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .color-profile {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .detail-swatch,
+  .color-profile,
+  .color-detail-card,
+  .copy-detail-btn {
+    transition: none;
+  }
+
+  .detail-swatch:hover {
+    transform: none;
+  }
+}
+
+/* tags */
+/* Palette tags */
+.palette-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #353C52;
+}
+
+.palette-tag {
+  background-color: #252A3E;
+  color: #B6B9CF;
+  border: 1px solid #353C52;
+  border-radius: 20px;
+  padding: 4px 9px;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.palette-tag:hover {
+  background-color: #7057D9;
+  color: #FFFFFF;
+}
+
+.palette-tag:focus-visible {
+  outline: 2px solid #43D9C5;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palette-tag {
+    transition: none;
+  }
+}
+
+/* success and warning messages */
+/* Palette status messages */
+#palette-message {
+  font-size: 0.85rem;
+  margin-top: 10px;
+  text-align: center;
+}
+
+#palette-message:empty {
+  display: none;
+}
+
+#palette-message.success {
+  color: #43D9C5;
+}
+
+#palette-message.error {
+  color: #FF6B6B;
+}
+
+#palette-message.warning {
+  color: #FFD93D;
+}
 
 
 footer {

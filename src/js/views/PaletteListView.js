@@ -75,7 +75,19 @@ export default class PaletteListView {
               </button>
             ` : ''}
           </div>
-
+            ${palette.tags.length > 0 ? `
+            <div class="palette-tags">
+              ${palette.tags.map((tag) => `
+                <button
+                  type="button"
+                  class="palette-tag"
+                  data-tag="${tag}"
+                >
+                  #${tag}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
         </article>
       `;
     }).join('');

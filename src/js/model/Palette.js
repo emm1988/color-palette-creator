@@ -1,6 +1,6 @@
 export default class Palette {
-  constructor(name, colors, author = 'Color Palette Creator') {
-    this.id = crypto.randomUUID();
+  constructor(name, colors, author = 'Color Palette Creator', id = crypto.randomUUID()) {
+    this.id = id;
     this.name = name;
     this.colors = colors;
     this.author = author;
@@ -15,3 +15,4 @@ export default class Palette {
     return this.colors.length;
   }
 }
+

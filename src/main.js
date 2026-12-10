@@ -7,6 +7,7 @@ import ColormindAPI from './js/services/ColormindAPI.js';
 import ContrastView from './js/views/ContrastView.js';
 import CSSCodeView from './js/views/CSSCodeView.js';
 
+// User interface //
 document.querySelector('#app').innerHTML = `
   <header class="site-header">
     <a href="/" class="logo">
@@ -123,8 +124,7 @@ document.querySelector('#app').innerHTML = `
         </button>
       </div>
 
-<div id="community-feed" class="palette-grid"></div>
-      </div>
+      <div id="community-feed" class="palette-grid"></div>
     </section>
   </main>
 
@@ -132,6 +132,8 @@ document.querySelector('#app').innerHTML = `
     <p>WDD330 - Prisma © 2026</p>
   </footer>
 `;
+
+// Sample palettes
 const samplePalettes = [
   new Palette(
     'Sunset Dreams',
@@ -153,12 +155,14 @@ const samplePalettes = [
   ),
 ];
 
+// Local storage
 const communityFeed = document.querySelector('#community-feed');
 const paletteListView = new PaletteListView(communityFeed);
 const storage = new Storage();
 const savedPalettes = storage.getPalettes();
 const favoriteIds = new Set(storage.getFavorites());
 
+// Favorites filter
 const filterButtons = document.querySelectorAll('.palette-filter-btn');
 const favoritesCount = document.querySelector('#favorites-count');
 
@@ -214,6 +218,7 @@ const colorAPI = new ColorAPI();
 const colormindAPI = new ColormindAPI();
 const generatorType = document.querySelector('#generator-type');
 
+// Color picker, harmony and color count
 const harmonyControls = document.querySelector('#harmony-controls');
 const baseColor = document.querySelector('#base-color');
 const harmonyMode = document.querySelector('#harmony-mode');
@@ -241,7 +246,7 @@ const cssCodeContainer = document.querySelector('#css-code-generator');
 const cssCodeView = new CSSCodeView(cssCodeContainer);
 let currentPaletteColors = [];
 
-
+// Random palette generator
 generateBtn.addEventListener('click', async () => {
   try {
     const colors = generatorType.value === 'ai'
@@ -269,8 +274,10 @@ generateBtn.addEventListener('click', async () => {
 
     colorCodes.textContent = colors.join(' · ');
     copyMessage.textContent = 'Click any color to copy HEX code.';
+    // Color contrast checker
     contrastView.setPalette(colors);
     contrastPanel.hidden = false;
+    // CSS code generator
     cssCodeView.setPalette(colors);
     cssCodePanel.hidden = false;
   } catch {
@@ -278,6 +285,7 @@ generateBtn.addEventListener('click', async () => {
   }
 });
 
+// Save palettes
 const savePaletteBtn = document.querySelector('#save-palette-btn');
 
 savePaletteBtn.addEventListener('click', () => {
@@ -307,6 +315,7 @@ savePaletteBtn.addEventListener('click', () => {
   alert('Your palette has been saved!');
 });
 
+// Delete saved palettes
 communityFeed.addEventListener('click', (event) => {
   const deleteBtn = event.target.closest('.delete-palette-btn');
 
@@ -350,7 +359,7 @@ paletteContainer.addEventListener('click', async (event) => {
   }
 });
 
-// Favorites function
+// Save and delete favorites
 communityFeed.addEventListener('click', (event) => {
   const favoriteBtn = event.target.closest('.favorite-btn');
 
@@ -366,10 +375,7 @@ communityFeed.addEventListener('click', (event) => {
 
   storage.saveFavorites([...favoriteIds]);
 
-  paletteListView.render(
-    [...samplePalettes, ...savedPalettes],
-    favoriteIds
-  );
+  renderCommunityFeed();
 
   communityFeed
     .querySelector(`.favorite-btn[data-id="${paletteId}"]`)
